@@ -1,6 +1,14 @@
-user_name = "silentghost"
-password = "Ghost@2026"
+import json
 
+user_name = ""
+password = "Ghost@2026"
+file_path = "user_login.json"
+data = {"pass": "" , "user": ""}
+with open(file_path, "r") as file:
+    content = json.load(file)
+    password = content["pass"]
+    user_name = content["user"]
+    
 def login():
 
     attempts = 0
@@ -39,7 +47,7 @@ def login():
 def runinng():
     try:
         option_num = 1
-        terminal_options = ["help" , "about" , "exit"]
+        terminal_options = ["help" , "about" , "exit" , "change login"]
         for option in terminal_options:
             print(f"{option_num}. {option}")
             option_num += 1
@@ -57,13 +65,86 @@ def runinng():
             elif Terminal == "exit":
                 print("Shadow Terminal is closing")
                 break
+            elif Terminal == "change login":
+                print("1. username")
+                print("2. password")
+                
+                change_input = input("Enter you want to change: ").lower()
+                
+                if change_input == "password":
+                    pass_change()
+                
+                elif change_input == "username":
+                    username_change()
+                    
+                else:
+                    print("pls chose valid")
             
             else:
                 print("Pls enter valid option")
                 
     except Exception:
         print("Pls try again later found some error")    
-        
-login()
       
-            
+def pass_change():
+    global data
+    global password 
+    attempts = 0
+    global file_path
+    while True:
+        pass_match = input("Enter your old pass: ")
+    
+        if pass_match == password:
+            new_pass = input("Enter new password: ") 
+        
+            while attempts < 3:
+                confirm_pass = input("Confirm new password: ")
+        
+                if confirm_pass == new_pass:
+                    data["pass"] = new_pass
+                    
+                    with open(file_path, 'w') as file:
+                        json.dump(data, file)
+                    print("password change successfully")
+                    
+                    runinng()
+        
+                else:
+                    print("Password not match")  
+                    attempts += 1 
+
+        else:
+            print("Pls Enter a valid old password")
+
+def username_change():
+    global data
+    global user_name 
+    global password
+    attempts = 0
+    global file_path
+    while True:
+        pass_match = input("Enter your old pass: ")
+    
+        if pass_match == password:
+            new_username = input("Enter new username: ") 
+        
+            while attempts < 3:
+                confirm_username = input("Confirm new username: ")
+        
+                if confirm_username == new_username:
+                    data["user"] = new_username
+                    
+                    with open(file_path, 'w') as file:
+                        json.dump(data, file)
+                    print("Username change successfully")
+                    
+                    runinng()
+        
+                else:
+                    print("Password not match")  
+                    attempts += 1 
+
+        else:
+            print("Pls Enter a valid old password")
+                       
+login()
