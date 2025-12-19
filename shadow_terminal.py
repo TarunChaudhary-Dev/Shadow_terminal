@@ -1,7 +1,9 @@
 import json
+import hashlib
 
+blacklist = ["hacker", "user" , "admin" , "anonymous"]
 user_name = ""
-password = "Ghost@2026"
+password = ""
 file_path = "user_login.json"
 data = {"pass": "" , "user": ""}
 with open(file_path, "r") as file:
@@ -25,7 +27,7 @@ def login():
                         
                         user_pass_enter = input("Pls Enter the password: ")
                 
-                        if user_pass_enter == password:
+                        if hashlib.sha256(user_pass_enter.encode()).hexdigest() == password:
                             
                             print(f"{user_name_enter} welcome")
                             runinng()
@@ -36,6 +38,10 @@ def login():
                             attempts += 1
                 except Exception:
                     print("Pls try again found some error") 
+            
+            elif user_name_enter in blacklist:
+                print("you are baned.....")
+                break
             
             else:
                 print("Pls enter the valid username")
@@ -94,14 +100,14 @@ def pass_change():
     while True:
         pass_match = input("Enter your old pass: ")
     
-        if pass_match == password:
+        if hashlib.sha256(pass_match.encode()).hexdigest() == password:
             new_pass = input("Enter new password: ") 
         
             while attempts < 3:
                 confirm_pass = input("Confirm new password: ")
         
                 if confirm_pass == new_pass:
-                    data["pass"] = new_pass
+                    data["pass"] = hashlib.sha256(new_pass.encode()).hexdigest()
                     
                     with open(file_path, 'w') as file:
                         json.dump(data, file)
@@ -125,7 +131,7 @@ def username_change():
     while True:
         pass_match = input("Enter your old pass: ")
     
-        if pass_match == password:
+        if hashlib.sha256(pass_match.encode()).hexdigest() == password:
             new_username = input("Enter new username: ") 
         
             while attempts < 3:
