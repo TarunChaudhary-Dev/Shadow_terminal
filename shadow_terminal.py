@@ -1,6 +1,7 @@
 import json
 import hashlib
 
+numbers = []
 blacklist = ["hacker", "user" , "admin" , "anonymous"]
 user_name = ""
 password = ""
@@ -51,16 +52,17 @@ def login():
             print("Pls try again found some error")            
     
 def runinng():
+    global numbers
     try:
         option_num = 1
-        terminal_options = ["help" , "about" , "exit" , "change login"]
+        terminal_options = ["help" , "about" , "exit" , "change login","For add numbers(ex. sum 10 29 28)"]
         for option in terminal_options:
             print(f"{option_num}. {option}")
             option_num += 1
             
         while True:    
                 
-            Terminal = input("Ghost~Terminal> ").lower()
+            Terminal = input("Ghost~Terminal> ").lower().split()
             
             match Terminal:
                 case "help":
@@ -70,7 +72,7 @@ def runinng():
                 case "exit":
                     print("Shadow Terminal is closing")
                     break
-                case "change login":
+                case ["change", "login"]:
                     print("1. username")
                     print("2. password")
                 
@@ -85,6 +87,9 @@ def runinng():
                             
                         case _:
                             print("pls chose valid option")
+                
+                case["sum",* numbers ]:
+                    calculator()
                     
                 case _:
                     print("Pls enter valid option")
@@ -152,5 +157,14 @@ def username_change():
 
         else:
             print("Pls Enter a valid old password")
-                       
+
+def calculator():
+    global numbers 
+   
+    numbers_list = [int(n) for n in numbers]
+    
+    result = sum(numbers_list)  
+    
+    print(result)
+                        
 login()
