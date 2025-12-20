@@ -4,13 +4,13 @@ import hashlib
 blacklist = ["hacker", "user" , "admin" , "anonymous"]
 user_name = ""
 password = ""
-file_path = "user_login.json"
-data = {"pass": "" , "user": ""}
+file_path = "C:/Users/DELL/Downloads/Tarun Study/List and loops/user_login.json"
+
 with open(file_path, "r") as file:
-    content = json.load(file)
-    password = content["pass"]
-    user_name = content["user"]
-    
+    data = json.load(file)
+    password = data["pass"]
+    user_name = data["user"]
+   
 def login():
 
     attempts = 0
@@ -62,32 +62,32 @@ def runinng():
                 
             Terminal = input("Ghost~Terminal> ").lower()
             
-            if Terminal == "help":
-                print("----------Shadow Terminal help center----------")
+            match Terminal:
+                case "help":
+                    print("----------Shadow Terminal help center----------")
+                case "about":
+                    print("Shadow Terminal made by The Silent Ghost (Tarun Chaudhary Dev)")
+                case "exit":
+                    print("Shadow Terminal is closing")
+                    break
+                case "change login":
+                    print("1. username")
+                    print("2. password")
                 
-            elif Terminal == "about":
-                print("Shadow Terminal made by The Silent Ghost (Tarun Chaudhary Dev)")
-                
-            elif Terminal == "exit":
-                print("Shadow Terminal is closing")
-                break
-            elif Terminal == "change login":
-                print("1. username")
-                print("2. password")
-                
-                change_input = input("Enter you want to change: ").lower()
-                
-                if change_input == "password":
-                    pass_change()
-                
-                elif change_input == "username":
-                    username_change()
+                    change_input = input("Enter you want to change: ").lower()
+
+                    match change_input:
+                        case "password":
+                            pass_change()
+                            
+                        case "username":
+                            username_change()
+                            
+                        case _:
+                            print("pls chose valid option")
                     
-                else:
-                    print("pls chose valid")
-            
-            else:
-                print("Pls enter valid option")
+                case _:
+                    print("Pls enter valid option")
                 
     except Exception:
         print("Pls try again later found some error")    
@@ -113,7 +113,7 @@ def pass_change():
                         json.dump(data, file)
                     print("password change successfully")
                     
-                    runinng()
+                    return
         
                 else:
                     print("Password not match")  
@@ -144,7 +144,7 @@ def username_change():
                         json.dump(data, file)
                     print("Username change successfully")
                     
-                    runinng()
+                    return
         
                 else:
                     print("Password not match")  
