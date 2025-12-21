@@ -1,11 +1,13 @@
 import json
 import hashlib
 
+note_data = ""
 numbers = []
 blacklist = ["hacker", "user" , "admin" , "anonymous"]
 user_name = ""
 password = ""
 file_path = "C:/Users/DELL/Downloads/Tarun Study/List and loops/user_login.json"
+file_path_note = "C:/Users/DELL/Downloads/Tarun Study/List and loops/user_note.txt"
 
 with open(file_path, "r") as file:
     data = json.load(file)
@@ -17,13 +19,13 @@ def login():
     attempts = 0
     while attempts < 3:
         avl_attempts = 2 - attempts
-        try:
-            user_name_enter = input("Pls Enter the username: ")
+        # try:
+        user_name_enter = input("Pls Enter the username: ")
     
-            if user_name_enter == user_name:
+        if user_name_enter == user_name:
                 attempts = 0
-                try:
-                    while attempts < 3:
+                # try:
+                while attempts < 3:
                         avl_attempts = 2 - attempts
                         
                         user_pass_enter = input("Pls Enter the password: ")
@@ -37,30 +39,32 @@ def login():
                             print("Enter a valid pass")
                             print(f"{avl_attempts} attempts is available")
                             attempts += 1
-                except Exception:
-                    print("Pls try again found some error") 
+                # except Exception:
+                #     print("Pls try again found some error") 
             
-            elif user_name_enter in blacklist:
+        elif user_name_enter in blacklist:
                 print("you are baned.....")
                 break
             
-            else:
+        else:
                 print("Pls enter the valid username")
                 print(f"{avl_attempts} is available")
                 attempts += 1
-        except Exception:
-            print("Pls try again found some error")            
+        # except Exception:
+        #     print("Pls try again found some error")            
     
 def runinng():
     global numbers
-    try:
-        option_num = 1
-        terminal_options = ["help" , "about" , "exit" , "change login","For add numbers(ex. sum 10 29 28)"]
-        for option in terminal_options:
+    global note_data
+    note_data = str(note_data)
+    # try:
+    option_num = 1
+    terminal_options = ["help" , "about" , "exit" , "change login","For add numbers(ex. sum 10 29 28)","For write note(ex. note i am the silent ghost)", "For read note(note read)"]
+    for option in terminal_options:
             print(f"{option_num}. {option}")
             option_num += 1
             
-        while True:    
+    while True:    
                 
             Terminal = input("Ghost~Terminal> ").lower().split()
             
@@ -90,12 +94,20 @@ def runinng():
                 
                 case["sum",* numbers ]:
                     calculator()
+                
+                case"note",* note_data:
                     
+                    if "read" in note_data:
+                        note_viewer()
+                        
+                    else:
+                        note_taker()
+                        
                 case _:
                     print("Pls enter valid option")
                 
-    except Exception:
-        print("Pls try again later found some error")    
+    # except Exception:
+    #     print("Pls try again later found some error")    
       
 def pass_change():
     global data
@@ -166,5 +178,21 @@ def calculator():
     result = sum(numbers_list)  
     
     print(result)
-                        
+
+def note_taker():
+    global note_data
+    notes = ""
+    for note in note_data:
+        notes += note + " "
+        
+        
+    with open(file_path_note, "a") as file:
+        file.write(str(notes + "\n"))
+
+def note_viewer():
+    
+    with open(file_path_note, "r") as file:
+        note_view = file.read()
+        print(note_view)
+                                   
 login()
