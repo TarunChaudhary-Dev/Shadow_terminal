@@ -55,4 +55,8 @@ def run_terminal():
         print("Pls try again later found some error") 
 
 if __name__ == "__main__":   
-    security_engine.login()  
+    if security_engine.login():
+        run_terminal()
+    
+    else:
+        print("🛑 Access Denied. System Locking...")  
