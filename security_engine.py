@@ -17,12 +17,12 @@ def login():
     attempts = 0
     while attempts < 3:
         avl_attempts = 2 - attempts
-        # try:
-        user_name_enter = input("Pls Enter the username: ")
+        try:
+            user_name_enter = input("Pls Enter the username: ")
     
-        if user_name_enter == user_name:
+            if user_name_enter == user_name:
                 attempts = 0
-                # try:
+    
                 while attempts < 3:
                         avl_attempts = 2 - attempts
                         
@@ -31,25 +31,23 @@ def login():
                         if hashlib.sha256(user_pass_enter.encode()).hexdigest() == password:
                             
                             print(f"{user_name_enter} welcome")
-                            return(shadow_terminal.runinng())
+                            return True
                 
                         else:
                             print("Enter a valid pass")
                             print(f"{avl_attempts} attempts is available")
                             attempts += 1
-                # except Exception:
-                #     print("Pls try again found some error") 
             
-        elif user_name_enter in blacklist:
+            elif user_name_enter in blacklist:
                 print("you are baned.....")
                 break
             
-        else:
+            else:
                 print("Pls enter the valid username")
                 print(f"{avl_attempts} is available")
                 attempts += 1
-        # except Exception:
-        #     print("Pls try again found some error") 
+        except Exception:
+            print("Pls try again found some error") 
         
 def pass_change():
     global data
